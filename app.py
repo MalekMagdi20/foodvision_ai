@@ -6,7 +6,7 @@ import streamlit as st
 from PIL import Image, ImageOps
 
 from src.model_utils import MODEL_PATH, load_model, predict
-from src.nutrition import TYPICAL_SERVINGS, calculate_nutrition, display_name, get_nutrition_per_100g, load_nutrition_table
+from src.nutrition import calculate_nutrition, display_name, get_nutrition_per_100g, get_serving, load_nutrition_table
 from src.ui import comparison_table, hero, inject_style, macro_bar, nutrient_cards, result_card, steps, top_predictions
 
 ASSETS_PATH = Path(__file__).resolve().parent / "assets"
@@ -194,29 +194,15 @@ def show_recognition(uploaded_file, model, class_names, transform, table):
 
         top_predictions(predictions, table)
 
-        def format_option(name):
-            label = display_name(name, table)
-            if len(class_names) > len(table) and name in table.index:
-                return f"{label} (nutrition)"
-            return label
-
         selected_class = st.selectbox(
             "Wrong prediction? Choose the correct dish:",
             class_names,
             index=class_names.index(best_class),
-            format_func=format_option,
+            format_func=lambda name: display_name(name, table),
             key=f"dish-{uploaded_file.name}-{uploaded_file.size}",
         )
 
     st.markdown("### 🥗 Nutrition calculator")
-
-    if selected_class not in table.index:
-        supported = ", ".join(table.loc[name, "display_name"] for name in table.index)
-        st.info(
-            f"**{display_name(selected_class, table)}** was classified by the model, "
-            f"but calorie and nutrient calculation is available only for the {len(table)} dishes in our USDA nutrition table: {supported}."
-        )
-        return
 
     if "grams" not in st.session_state:
         st.session_state["grams"] = 100.0
@@ -224,7 +210,7 @@ def show_recognition(uploaded_file, model, class_names, transform, table):
     def set_grams(grams):
         st.session_state["grams"] = float(grams)
 
-    serving_name, serving_grams = TYPICAL_SERVINGS[selected_class]
+    serving_name, serving_grams = get_serving(selected_class, table)
     weight_column, typical_column, small_column, medium_column, large_column = st.columns([2, 3, 1, 1, 1])
     weight_column.number_input("Serving weight (grams)", min_value=1.0, max_value=5000.0, step=10.0, key="grams")
     typical_column.write("")
@@ -234,7 +220,7 @@ def show_recognition(uploaded_file, model, class_names, transform, table):
         column.button(f"{quick_grams} g", on_click=set_grams, args=(quick_grams,), use_container_width=True, key=f"quick-{quick_grams}")
 
     grams = st.session_state["grams"]
-    per_100g, source = get_nutrition_per_100g(selected_class, table)
+    per_100g = get_nutrition_per_100g(selected_class, table)
     serving = calculate_nutrition(per_100g, grams)
 
     nutrient_cards(serving)
@@ -245,9 +231,7 @@ def show_recognition(uploaded_file, model, class_names, transform, table):
         st.caption(f"{display_name(selected_class, table)}: values per 100 g and for your serving")
         comparison_table(per_100g, serving, grams)
 
-    st.caption(f"Source: {source}. The values are estimates for a typical serving of this dish and depend on the recipe. Typical serving weights are rough averages.")
-    if "no dressing" in source.lower():
-        st.info("The USDA value is for the salad without dressing. Dressing adds a lot of calories, so the real value is higher.")
+    st.caption("Values come from data/nutrition_table.csv (reference estimates per 100 g). Actual values depend on the recipe and portion size.")
 
 
 if not MODEL_PATH.exists():
@@ -256,7 +240,7 @@ if not MODEL_PATH.exists():
 
 model, class_names, transform, model_info = get_model()
 table = get_table()
-hero(model_info, len(class_names), len(table))
+hero(model_info, len(class_names))
 
 recognition_tab, performance_tab = st.tabs(["Food recognition", "Model performance"])
 

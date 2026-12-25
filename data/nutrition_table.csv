@@ -1,21 +1,102 @@
-class_name,display_name,usda_query,fdc_id,usda_description,source,calories,protein,carbs,fat
-apple_pie,Apple pie,apple pie,2707995,"Pie, apple",usda,296,2.7,37.55,15.28
-caesar_salad,Caesar salad,caesar salad,2709591,"Caesar salad, with romaine, no dressing",usda,77,4.0,7.49,3.41
-cheesecake,Cheesecake,cheesecake,2707861,"Cheesecake, plain",usda,399,5.29,34.82,26.52
-chicken_wings,Chicken wings,chicken wings,2706065,"Chicken wing, fried, coated, from raw",usda,289,19.39,5.96,20.24
-chocolate_cake,Chocolate cake,chocolate cake,2707866,"Cake or cupcake, chocolate with chocolate icing, bakery",usda,345,3.29,52.25,15.2
-club_sandwich,Club sandwich,club sandwich,2706995,Club sandwich on wheat,usda,220,15.98,21.38,7.65
-donuts,Donuts,doughnut,2708072,"Doughnut, yeast type",usda,421,6.14,47.93,22.7
-french_fries,French fries,french fries,2709461,"Potato, french fries, fast food",usda,312,3.43,41.44,14.73
-fried_rice,Fried rice,fried rice,2708954,"Rice, fried, with pork",usda,179,7.56,27.62,4.16
-hamburger,Hamburger,hamburger,2706927,"Hamburger, on white bun, 1 small patty",usda,287,17.1,22.22,13.83
-hot_dog,Hot dog,hot dog,2707057,"Hot dog sandwich, NFS, on wheat bun",usda,290,11.57,21.65,17.4
-ice_cream,Ice cream,vanilla ice cream,2705630,"Ice cream, vanilla",usda,207,3.5,23.6,11.0
-lasagna,Lasagna,lasagna with meat,2708750,Lasagna with meat,usda,139,7.45,16.17,4.97
-omelette,Omelette,omelet,2707212,"Egg omelet or scrambled egg, with cheese, no added fat",usda,171,13.41,1.49,12.34
-pancakes,Pancakes,pancakes plain,2708304,"Pancakes, plain",usda,282,7.41,35.32,12.07
-pizza,Pizza,cheese pizza,2708622,"Pizza, extra cheese, thin crust",usda,268,12.08,31.71,10.29
-spaghetti_bolognese,Spaghetti bolognese,spaghetti with meat sauce,2709142,"Spaghetti with meat sauce, diet frozen meal",usda,113,5.58,15.06,3.39
-steak,Steak,beef steak,2705824,"Beef, steak, NFS",usda,229,27.0,0.0,12.88
-sushi,Sushi,sushi,2708959,"Sushi, NFS",usda,94,2.92,18.39,0.67
-tacos,Tacos,taco beef,2708515,"Taco, corn tortilla, beef, cheese",usda,249,15.47,15.3,13.94
+class_name,display_name,serving_name,serving_grams,calories,protein,carbs,fat
+apple_pie,Apple pie,1 slice,125,265,2.4,37.0,12.5
+baby_back_ribs,Baby back ribs,4 ribs,200,292,22.0,9.5,18.5
+baklava,Baklava,2 pieces,80,428,6.7,38.0,29.0
+beef_carpaccio,Beef carpaccio,1 plate,120,175,20.5,1.5,9.5
+beef_tartare,Beef tartare,1 serving,150,196,19.0,2.0,12.5
+beet_salad,Beet salad,1 bowl,180,95,2.5,10.5,5.0
+beignets,Beignets,3 beignets,120,355,6.0,46.0,16.5
+bibimbap,Bibimbap,1 bowl,350,145,7.5,19.0,4.2
+bread_pudding,Bread pudding,1 piece,150,212,5.4,31.0,7.5
+breakfast_burrito,Breakfast burrito,1 burrito,220,210,10.5,21.5,9.2
+bruschetta,Bruschetta,3 slices,120,195,5.5,27.0,7.2
+caesar_salad,Caesar salad,1 bowl,200,165,5.5,8.0,12.5
+cannoli,Cannoli,1 cannoli,90,335,7.0,36.0,18.5
+caprese_salad,Caprese salad,1 plate,180,155,7.5,3.5,12.5
+carrot_cake,Carrot cake,1 slice,120,368,4.2,47.0,18.5
+ceviche,Ceviche,1 bowl,180,95,13.5,6.0,1.8
+cheese_plate,Cheese plate,1 serving,120,355,22.0,3.0,28.5
+cheesecake,Cheesecake,1 slice,125,345,5.5,29.0,23.0
+chicken_curry,Chicken curry,1 bowl,260,155,12.5,8.0,8.2
+chicken_quesadilla,Chicken quesadilla,1 quesadilla,200,265,14.5,22.0,13.2
+chicken_wings,Chicken wings,6 wings,200,289,19.4,6.0,20.2
+chocolate_cake,Chocolate cake,1 slice,100,355,4.0,51.0,15.5
+chocolate_mousse,Chocolate mousse,1 cup,120,225,4.2,20.5,14.5
+churros,Churros,3 churros,100,385,4.5,47.0,20.0
+clam_chowder,Clam chowder,1 bowl,250,115,5.0,10.5,6.0
+club_sandwich,Club sandwich,1 sandwich,250,225,15.5,21.5,8.5
+crab_cakes,Crab cakes,2 cakes,150,215,13.5,12.0,12.5
+creme_brulee,Creme brulee,1 ramekin,120,295,4.2,23.0,21.0
+croque_madame,Croque madame,1 sandwich,240,255,14.0,17.5,14.5
+cup_cakes,Cupcakes,1 cupcake,70,365,3.8,54.0,15.0
+deviled_eggs,Deviled eggs,3 halves,100,202,10.8,1.8,17.0
+donuts,Donuts,1 donut,60,421,6.1,47.9,22.7
+dumplings,Dumplings,6 pieces,180,195,8.0,25.0,7.0
+edamame,Edamame,1 cup,155,122,11.9,8.9,5.2
+eggs_benedict,Eggs benedict,1 plate,250,225,10.5,13.5,14.5
+escargots,Escargots,6 pieces,100,190,12.5,2.0,14.8
+falafel,Falafel,4 pieces,120,333,13.3,31.8,17.8
+filet_mignon,Filet mignon,1 steak,180,227,26.0,0.0,13.5
+fish_and_chips,Fish and chips,1 plate,300,245,11.0,23.5,12.0
+foie_gras,Foie gras,1 slice,60,462,11.4,4.7,43.8
+french_fries,French fries,1 medium portion,115,312,3.4,41.4,14.7
+french_onion_soup,French onion soup,1 bowl,250,95,4.5,8.5,4.8
+french_toast,French toast,2 slices,150,229,7.7,25.0,10.8
+fried_calamari,Fried calamari,1 serving,150,235,15.0,16.5,12.0
+fried_rice,Fried rice,1 plate,250,179,7.6,27.6,4.2
+frozen_yogurt,Frozen yogurt,1 cup,140,159,4.0,24.2,5.6
+garlic_bread,Garlic bread,2 slices,90,350,8.4,42.0,16.5
+gnocchi,Gnocchi,1 plate,220,175,4.5,32.0,3.2
+greek_salad,Greek salad,1 bowl,200,115,3.8,6.5,8.5
+grilled_cheese_sandwich,Grilled cheese sandwich,1 sandwich,130,325,12.5,26.0,19.0
+grilled_salmon,Grilled salmon,1 fillet,180,208,22.1,0.0,13.0
+guacamole,Guacamole,1/2 cup,115,155,2.0,8.5,14.0
+gyoza,Gyoza,6 pieces,150,210,8.5,24.0,8.8
+hamburger,Hamburger,1 burger,200,287,17.1,22.2,13.8
+hot_and_sour_soup,Hot and sour soup,1 bowl,250,48,2.8,5.2,1.8
+hot_dog,Hot dog,1 hot dog with bun,100,290,11.6,21.7,17.4
+huevos_rancheros,Huevos rancheros,1 plate,260,155,7.8,12.5,8.2
+hummus,Hummus,1/2 cup,120,177,7.9,14.3,9.6
+ice_cream,Ice cream,2 scoops,130,207,3.5,23.6,11.0
+lasagna,Lasagna,1 piece,250,145,8.0,15.5,5.5
+lobster_bisque,Lobster bisque,1 bowl,250,112,4.8,6.5,7.5
+lobster_roll_sandwich,Lobster roll sandwich,1 roll,200,235,14.0,20.0,11.0
+macaroni_and_cheese,Macaroni and cheese,1 bowl,220,195,7.8,21.5,8.8
+macarons,Macarons,3 macarons,60,405,5.5,62.0,15.5
+miso_soup,Miso soup,1 bowl,240,35,2.5,3.8,1.1
+mussels,Mussels,1 bowl,200,145,18.0,5.5,5.2
+nachos,Nachos,1 plate,200,315,9.5,31.0,17.0
+omelette,Omelette,1 omelette (3 eggs),150,171,13.4,1.5,12.3
+onion_rings,Onion rings,1 serving,120,330,4.5,38.0,18.0
+oysters,Oysters,6 oysters,120,81,9.0,4.9,2.5
+pad_thai,Pad thai,1 plate,300,185,7.5,24.5,6.5
+paella,Paella,1 plate,280,165,10.0,20.5,4.8
+pancakes,Pancakes,3 pancakes,120,265,7.0,35.0,10.5
+panna_cotta,Panna cotta,1 serving,130,245,3.2,19.5,17.5
+peking_duck,Peking duck,1 serving,180,275,19.5,8.5,18.0
+pho,Pho,1 bowl,450,82,6.0,10.0,2.0
+pizza,Pizza,1 slice,107,268,12.1,31.7,10.3
+pork_chop,Pork chop,1 chop,180,231,25.7,0.0,13.9
+poutine,Poutine,1 bowl,280,240,7.5,25.0,12.5
+prime_rib,Prime rib,1 slice,220,285,23.0,0.0,21.0
+pulled_pork_sandwich,Pulled pork sandwich,1 sandwich,220,235,14.5,23.5,9.2
+ramen,Ramen,1 bowl,450,115,5.5,14.5,3.8
+ravioli,Ravioli,1 plate,240,175,7.5,23.5,5.5
+red_velvet_cake,Red velvet cake,1 slice,120,370,4.0,49.0,18.0
+risotto,Risotto,1 plate,250,165,4.5,23.5,5.8
+samosa,Samosa,2 samosas,120,262,5.8,31.0,13.0
+sashimi,Sashimi,6 pieces,120,132,22.5,0.0,4.5
+scallops,Scallops,6 scallops,140,135,20.5,4.5,3.8
+seaweed_salad,Seaweed salad,1 bowl,100,70,1.5,12.0,1.8
+shrimp_and_grits,Shrimp and grits,1 bowl,280,158,9.5,15.0,6.5
+spaghetti_bolognese,Spaghetti bolognese,1 plate,300,142,7.5,17.0,4.8
+spaghetti_carbonara,Spaghetti carbonara,1 plate,280,205,8.8,22.5,8.8
+spring_rolls,Spring rolls,3 rolls,120,220,5.5,28.0,9.5
+steak,Steak,1 steak,200,229,27.0,0.0,12.9
+strawberry_shortcake,Strawberry shortcake,1 slice,140,230,3.5,31.0,10.5
+sushi,Sushi,6 pieces,180,145,5.5,26.5,1.8
+tacos,Tacos,1 taco,100,249,15.5,15.3,13.9
+takoyaki,Takoyaki,6 pieces,180,195,7.0,24.5,7.5
+tiramisu,Tiramisu,1 slice,130,285,5.2,28.0,17.0
+tuna_tartare,Tuna tartare,1 serving,140,148,19.5,2.5,6.5
+waffles,Waffles,2 waffles,150,291,7.9,33.0,14.1

@@ -85,16 +85,16 @@ def inject_style():
     st.markdown(f"<style>{CSS}</style>", unsafe_allow_html=True)
 
 
-def hero(model_info, class_count, nutrition_count):
+def hero(model_info, class_count):
     chips = [
         f"🎯 {model_info['test_accuracy']:.1%} test accuracy",
-        f"🍕 {class_count} dishes classified",
-        f"🥗 USDA nutrition for {nutrition_count} dishes",
+        f"🍕 {class_count} dishes",
+        "🥗 Nutrition calculator",
     ]
     chip_html = "".join(f'<span class="fv-chip">{chip}</span>' for chip in chips)
     st.markdown(
         '<div class="fv-hero"><h1>FoodVision AI</h1>'
-        "<p>Take a photo of your meal. A pretrained ResNet50 recognizes the dish, and calculates calories and nutrients for the 20 dishes in our USDA nutrition table.</p>"
+        "<p>Take a photo of your meal. A pretrained ResNet50 recognizes the dish and estimates the calories and nutrients for your serving.</p>"
         f"{chip_html}</div>",
         unsafe_allow_html=True,
     )
@@ -103,7 +103,7 @@ def hero(model_info, class_count, nutrition_count):
 def steps():
     cards = [("1", "Upload a photo", "A JPG or PNG of any Food-101 dish."),
              ("2", "The CNN recognizes it", "ResNet50 gives the top 3 dishes with their confidence."),
-             ("3", "Enter the weight", "Get calories, protein, carbs and fat for the 20 dishes with nutrition data.")]
+             ("3", "Enter the weight", "Get calories, protein, carbs and fat for your serving.")]
     html = "".join(f'<div class="fv-step"><div class="number">{number}</div><h4>{title}</h4><p>{text}</p></div>' for number, title, text in cards)
     st.markdown(f'<div class="fv-steps">{html}</div>', unsafe_allow_html=True)
 
