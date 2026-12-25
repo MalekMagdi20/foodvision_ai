@@ -1,0 +1,233 @@
+{
+  "architecture": "ResNet50 (ImageNet pretrained, two-stage fine-tuning)",
+  "classes": 101,
+  "parameters": 23714981,
+  "train_images": 60600,
+  "validation_images": 15150,
+  "test_images": 25250,
+  "resnet_test_accuracy": 83.85,
+  "resnet_top5_accuracy": 96.37,
+  "resnet_test_loss": 0.6254,
+  "best_validation_accuracy": 79.46,
+  "per_class_accuracy": {
+    "apple_pie": 64.4,
+    "baby_back_ribs": 83.6,
+    "baklava": 90.4,
+    "beef_carpaccio": 88.8,
+    "beef_tartare": 83.6,
+    "beet_salad": 76.0,
+    "beignets": 88.0,
+    "bibimbap": 92.0,
+    "bread_pudding": 68.8,
+    "breakfast_burrito": 78.0,
+    "bruschetta": 81.2,
+    "caesar_salad": 88.0,
+    "cannoli": 92.4,
+    "caprese_salad": 88.4,
+    "carrot_cake": 85.2,
+    "ceviche": 73.2,
+    "cheese_plate": 86.0,
+    "cheesecake": 72.4,
+    "chicken_curry": 73.6,
+    "chicken_quesadilla": 84.0,
+    "chicken_wings": 90.8,
+    "chocolate_cake": 70.0,
+    "chocolate_mousse": 67.2,
+    "churros": 87.6,
+    "clam_chowder": 88.0,
+    "club_sandwich": 90.4,
+    "crab_cakes": 78.0,
+    "creme_brulee": 90.8,
+    "croque_madame": 89.2,
+    "cup_cakes": 88.8,
+    "deviled_eggs": 94.0,
+    "donuts": 84.8,
+    "dumplings": 88.0,
+    "edamame": 99.6,
+    "eggs_benedict": 90.4,
+    "escargots": 92.0,
+    "falafel": 82.8,
+    "filet_mignon": 71.6,
+    "fish_and_chips": 89.6,
+    "foie_gras": 63.6,
+    "french_fries": 95.2,
+    "french_onion_soup": 84.0,
+    "french_toast": 80.0,
+    "fried_calamari": 84.0,
+    "fried_rice": 88.4,
+    "frozen_yogurt": 92.0,
+    "garlic_bread": 82.8,
+    "gnocchi": 73.2,
+    "greek_salad": 87.2,
+    "grilled_cheese_sandwich": 79.6,
+    "grilled_salmon": 81.2,
+    "guacamole": 92.8,
+    "gyoza": 86.8,
+    "hamburger": 82.0,
+    "hot_and_sour_soup": 94.4,
+    "hot_dog": 88.8,
+    "huevos_rancheros": 66.8,
+    "hummus": 85.6,
+    "ice_cream": 78.4,
+    "lasagna": 72.0,
+    "lobster_bisque": 88.4,
+    "lobster_roll_sandwich": 92.8,
+    "macaroni_and_cheese": 79.6,
+    "macarons": 95.6,
+    "miso_soup": 88.4,
+    "mussels": 90.0,
+    "nachos": 80.4,
+    "omelette": 70.0,
+    "onion_rings": 89.6,
+    "oysters": 91.6,
+    "pad_thai": 94.0,
+    "paella": 85.6,
+    "pancakes": 90.0,
+    "panna_cotta": 80.4,
+    "peking_duck": 88.0,
+    "pho": 94.0,
+    "pizza": 92.4,
+    "pork_chop": 58.8,
+    "poutine": 89.2,
+    "prime_rib": 84.8,
+    "pulled_pork_sandwich": 82.8,
+    "ramen": 85.6,
+    "ravioli": 67.2,
+    "red_velvet_cake": 91.2,
+    "risotto": 72.4,
+    "samosa": 81.2,
+    "sashimi": 90.8,
+    "scallops": 76.8,
+    "seaweed_salad": 91.2,
+    "shrimp_and_grits": 80.0,
+    "spaghetti_bolognese": 93.2,
+    "spaghetti_carbonara": 92.8,
+    "spring_rolls": 86.4,
+    "steak": 58.8,
+    "strawberry_shortcake": 87.2,
+    "sushi": 88.4,
+    "tacos": 78.4,
+    "takoyaki": 94.0,
+    "tiramisu": 76.0,
+    "tuna_tartare": 73.6,
+    "waffles": 86.8
+  },
+  "top_confusions": [
+    {
+      "true": "steak",
+      "predicted": "filet_mignon",
+      "images": 44
+    },
+    {
+      "true": "chocolate_cake",
+      "predicted": "chocolate_mousse",
+      "images": 35
+    },
+    {
+      "true": "pork_chop",
+      "predicted": "filet_mignon",
+      "images": 24
+    },
+    {
+      "true": "filet_mignon",
+      "predicted": "steak",
+      "images": 24
+    },
+    {
+      "true": "prime_rib",
+      "predicted": "steak",
+      "images": 22
+    },
+    {
+      "true": "tuna_tartare",
+      "predicted": "beef_tartare",
+      "images": 21
+    },
+    {
+      "true": "beef_tartare",
+      "predicted": "tuna_tartare",
+      "images": 18
+    },
+    {
+      "true": "pork_chop",
+      "predicted": "steak",
+      "images": 17
+    },
+    {
+      "true": "apple_pie",
+      "predicted": "bread_pudding",
+      "images": 17
+    },
+    {
+      "true": "chocolate_mousse",
+      "predicted": "chocolate_cake",
+      "images": 17
+    }
+  ],
+  "history": {
+    "head": [
+      {
+        "epoch": 1,
+        "train_loss": 2.7157,
+        "validation_loss": 2.0393,
+        "validation_accuracy": 53.17
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.8893,
+        "validation_loss": 1.7472,
+        "validation_accuracy": 58.14
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.6757,
+        "validation_loss": 1.6519,
+        "validation_accuracy": 59.54
+      }
+    ],
+    "fine_tune": [
+      {
+        "epoch": 1,
+        "train_loss": 1.0721,
+        "validation_loss": 0.9743,
+        "validation_accuracy": 74.86
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.7485,
+        "validation_loss": 0.8952,
+        "validation_accuracy": 76.81
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.5573,
+        "validation_loss": 0.862,
+        "validation_accuracy": 78.07
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.3981,
+        "validation_loss": 0.8698,
+        "validation_accuracy": 78.61
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.2765,
+        "validation_loss": 0.8833,
+        "validation_accuracy": 78.83
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.2035,
+        "validation_loss": 0.8807,
+        "validation_accuracy": 79.23
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.1657,
+        "validation_loss": 0.8885,
+        "validation_accuracy": 79.46
+      }
+    ]
+  }
+}

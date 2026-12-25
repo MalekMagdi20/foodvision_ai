@@ -1,0 +1,21 @@
+class_name,display_name,usda_query,fdc_id,usda_description,source,calories,protein,carbs,fat
+apple_pie,Apple pie,apple pie,2707995,"Pie, apple",usda,296,2.7,37.55,15.28
+caesar_salad,Caesar salad,caesar salad,2709591,"Caesar salad, with romaine, no dressing",usda,77,4.0,7.49,3.41
+cheesecake,Cheesecake,cheesecake,2707861,"Cheesecake, plain",usda,399,5.29,34.82,26.52
+chicken_wings,Chicken wings,chicken wings,2706065,"Chicken wing, fried, coated, from raw",usda,289,19.39,5.96,20.24
+chocolate_cake,Chocolate cake,chocolate cake,2707866,"Cake or cupcake, chocolate with chocolate icing, bakery",usda,345,3.29,52.25,15.2
+club_sandwich,Club sandwich,club sandwich,2706995,Club sandwich on wheat,usda,220,15.98,21.38,7.65
+donuts,Donuts,doughnut,2708072,"Doughnut, yeast type",usda,421,6.14,47.93,22.7
+french_fries,French fries,french fries,2709461,"Potato, french fries, fast food",usda,312,3.43,41.44,14.73
+fried_rice,Fried rice,fried rice,2708954,"Rice, fried, with pork",usda,179,7.56,27.62,4.16
+hamburger,Hamburger,hamburger,2706927,"Hamburger, on white bun, 1 small patty",usda,287,17.1,22.22,13.83
+hot_dog,Hot dog,hot dog,2707057,"Hot dog sandwich, NFS, on wheat bun",usda,290,11.57,21.65,17.4
+ice_cream,Ice cream,vanilla ice cream,2705630,"Ice cream, vanilla",usda,207,3.5,23.6,11.0
+lasagna,Lasagna,lasagna with meat,2708750,Lasagna with meat,usda,139,7.45,16.17,4.97
+omelette,Omelette,omelet,2707212,"Egg omelet or scrambled egg, with cheese, no added fat",usda,171,13.41,1.49,12.34
+pancakes,Pancakes,pancakes plain,2708304,"Pancakes, plain",usda,282,7.41,35.32,12.07
+pizza,Pizza,cheese pizza,2708622,"Pizza, extra cheese, thin crust",usda,268,12.08,31.71,10.29
+spaghetti_bolognese,Spaghetti bolognese,spaghetti with meat sauce,2709142,"Spaghetti with meat sauce, diet frozen meal",usda,113,5.58,15.06,3.39
+steak,Steak,beef steak,2705824,"Beef, steak, NFS",usda,229,27.0,0.0,12.88
+sushi,Sushi,sushi,2708959,"Sushi, NFS",usda,94,2.92,18.39,0.67
+tacos,Tacos,taco beef,2708515,"Taco, corn tortilla, beef, cheese",usda,249,15.47,15.3,13.94

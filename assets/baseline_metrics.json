@@ -1,0 +1,199 @@
+{
+  "architecture": "FoodCNN (4-block CNN trained from scratch)",
+  "classes": 101,
+  "parameters": 415333,
+  "train_images": 60600,
+  "validation_images": 15150,
+  "test_images": 25250,
+  "test_accuracy": 29.89,
+  "top5_accuracy": 60.7,
+  "test_loss": 2.8523,
+  "best_validation_accuracy": 26.47,
+  "per_class_accuracy": {
+    "apple_pie": 12.0,
+    "baby_back_ribs": 26.0,
+    "baklava": 14.0,
+    "beef_carpaccio": 59.2,
+    "beef_tartare": 13.2,
+    "beet_salad": 40.8,
+    "beignets": 67.6,
+    "bibimbap": 35.2,
+    "bread_pudding": 14.4,
+    "breakfast_burrito": 1.6,
+    "bruschetta": 14.8,
+    "caesar_salad": 24.4,
+    "cannoli": 18.8,
+    "caprese_salad": 47.2,
+    "carrot_cake": 20.8,
+    "ceviche": 16.8,
+    "cheese_plate": 12.4,
+    "cheesecake": 34.8,
+    "chicken_curry": 16.8,
+    "chicken_quesadilla": 37.2,
+    "chicken_wings": 24.0,
+    "chocolate_cake": 48.4,
+    "chocolate_mousse": 7.2,
+    "churros": 21.2,
+    "clam_chowder": 71.6,
+    "club_sandwich": 22.4,
+    "crab_cakes": 12.0,
+    "creme_brulee": 38.0,
+    "croque_madame": 15.2,
+    "cup_cakes": 28.4,
+    "deviled_eggs": 11.6,
+    "donuts": 7.6,
+    "dumplings": 68.8,
+    "edamame": 87.2,
+    "eggs_benedict": 52.4,
+    "escargots": 23.2,
+    "falafel": 19.6,
+    "filet_mignon": 25.2,
+    "fish_and_chips": 0.4,
+    "foie_gras": 26.8,
+    "french_fries": 70.8,
+    "french_onion_soup": 24.8,
+    "french_toast": 28.4,
+    "fried_calamari": 16.8,
+    "fried_rice": 12.4,
+    "frozen_yogurt": 47.6,
+    "garlic_bread": 31.2,
+    "gnocchi": 13.6,
+    "greek_salad": 60.4,
+    "grilled_cheese_sandwich": 17.6,
+    "grilled_salmon": 7.2,
+    "guacamole": 51.6,
+    "gyoza": 16.4,
+    "hamburger": 4.8,
+    "hot_and_sour_soup": 74.8,
+    "hot_dog": 7.6,
+    "huevos_rancheros": 5.2,
+    "hummus": 4.0,
+    "ice_cream": 16.4,
+    "lasagna": 11.6,
+    "lobster_bisque": 61.6,
+    "lobster_roll_sandwich": 28.0,
+    "macaroni_and_cheese": 29.6,
+    "macarons": 44.0,
+    "miso_soup": 68.0,
+    "mussels": 77.2,
+    "nachos": 18.0,
+    "omelette": 9.6,
+    "onion_rings": 30.0,
+    "oysters": 61.6,
+    "pad_thai": 64.0,
+    "paella": 22.0,
+    "pancakes": 28.4,
+    "panna_cotta": 18.4,
+    "peking_duck": 15.2,
+    "pho": 75.6,
+    "pizza": 47.6,
+    "pork_chop": 13.2,
+    "poutine": 76.4,
+    "prime_rib": 22.4,
+    "pulled_pork_sandwich": 5.6,
+    "ramen": 16.4,
+    "ravioli": 8.0,
+    "red_velvet_cake": 58.4,
+    "risotto": 20.0,
+    "samosa": 10.8,
+    "sashimi": 34.8,
+    "scallops": 4.8,
+    "seaweed_salad": 78.8,
+    "shrimp_and_grits": 38.0,
+    "spaghetti_bolognese": 48.4,
+    "spaghetti_carbonara": 43.6,
+    "spring_rolls": 12.8,
+    "steak": 8.0,
+    "strawberry_shortcake": 60.4,
+    "sushi": 29.2,
+    "tacos": 8.8,
+    "takoyaki": 14.4,
+    "tiramisu": 19.2,
+    "tuna_tartare": 7.6,
+    "waffles": 18.0
+  },
+  "top_confusions": [
+    {
+      "true": "onion_rings",
+      "predicted": "french_fries",
+      "images": 88
+    },
+    {
+      "true": "fish_and_chips",
+      "predicted": "french_fries",
+      "images": 79
+    },
+    {
+      "true": "chicken_wings",
+      "predicted": "poutine",
+      "images": 78
+    },
+    {
+      "true": "croque_madame",
+      "predicted": "eggs_benedict",
+      "images": 63
+    },
+    {
+      "true": "fried_calamari",
+      "predicted": "poutine",
+      "images": 63
+    },
+    {
+      "true": "pulled_pork_sandwich",
+      "predicted": "poutine",
+      "images": 62
+    },
+    {
+      "true": "steak",
+      "predicted": "filet_mignon",
+      "images": 57
+    },
+    {
+      "true": "baby_back_ribs",
+      "predicted": "poutine",
+      "images": 57
+    },
+    {
+      "true": "fish_and_chips",
+      "predicted": "poutine",
+      "images": 56
+    },
+    {
+      "true": "pork_chop",
+      "predicted": "filet_mignon",
+      "images": 55
+    }
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 4.1917,
+      "validation_loss": 3.9488,
+      "validation_accuracy": 10.71
+    },
+    {
+      "epoch": 2,
+      "train_loss": 3.8249,
+      "validation_loss": 3.658,
+      "validation_accuracy": 15.54
+    },
+    {
+      "epoch": 3,
+      "train_loss": 3.5991,
+      "validation_loss": 3.3888,
+      "validation_accuracy": 20.5
+    },
+    {
+      "epoch": 4,
+      "train_loss": 3.4101,
+      "validation_loss": 3.2381,
+      "validation_accuracy": 22.85
+    },
+    {
+      "epoch": 5,
+      "train_loss": 3.2495,
+      "validation_loss": 3.0354,
+      "validation_accuracy": 26.47
+    }
+  ]
+}

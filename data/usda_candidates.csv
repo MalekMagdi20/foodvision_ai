@@ -1,0 +1,194 @@
+class_name,rank,protein,fat,carbs,calories,fdc_id,usda_description,score
+apple_pie,1,2.7,15.28,37.55,296.0,2707995,"Pie, apple",-0.2
+apple_pie,2,3.0,16.1,42.6,316.0,2707996,"Pie, apple, fast food",-0.42
+apple_pie,3,0.1,0.1,26.1,100.0,2709219,Apple pie filling,-2.34
+apple_pie,4,2.7,15.28,37.55,296.0,2707993,"Pie, NFS",-4.16
+apple_pie,5,6.5,28.59,56.24,508.0,2708017,Pie shell,-4.18
+apple_pie,6,9.96,20.98,26.32,328.0,2708506,Frito pie,-4.18
+apple_pie,7,3.16,15.43,39.53,306.0,2707997,"Pie, berry",-4.2
+apple_pie,8,2.41,16.16,31.48,280.0,2708000,"Pie, lemon",-4.2
+apple_pie,9,2.83,15.28,37.11,296.0,2708002,"Pie, peach",-4.2
+apple_pie,10,6.02,25.25,49.46,449.0,2708015,"Pie, pecan",-4.2
+caesar_salad,1,4.0,3.41,7.49,77.0,2709591,"Caesar salad, with romaine, no dressing",2.22
+caesar_salad,2,2.17,57.85,3.3,542.0,2710199,Caesar dressing,-1.3
+caesar_salad,3,0.3,4.4,18.6,110.0,2710219,"Caesar dressing, light",-1.44
+caesar_salad,4,1.47,0.23,30.73,131.0,2710230,"Caesar dressing, fat free",-1.5
+caesar_salad,5,2.98,14.02,10.64,180.0,2710056,Pea salad,-4.18
+caesar_salad,6,17.85,19.32,2.9,261.0,2706749,Beef salad,-4.2
+caesar_salad,7,9.4,15.89,1.27,188.0,2706824,Crab salad,-4.2
+caesar_salad,8,10.82,17.36,2.73,213.0,2706826,Salmon salad,-4.24
+caesar_salad,9,10.29,15.4,1.22,187.0,2706825,Lobster salad,-4.26
+caesar_salad,10,10.12,15.82,1.25,190.0,2706838,Seafood salad,-4.26
+cheesecake,1,5.29,26.52,34.82,399.0,2707861,"Cheesecake, plain",2.66
+cheesecake,2,4.8,23.88,38.23,387.0,2707862,"Cheesecake, fruit",-2.34
+cheesecake,3,5.72,26.14,35.52,394.0,2707863,"Cheesecake, chocolate",-2.42
+chicken_wings,1,19.39,20.24,5.96,289.0,2706065,"Chicken wing, fried, coated, from raw",6.26
+chicken_wings,2,17.77,21.28,15.0,323.0,2706067,"Chicken wing, fried, coated, from fast food",6.14
+chicken_wings,3,17.77,21.28,15.0,323.0,2706068,"Chicken wing, fried, coated, from restaurant",6.12
+chicken_wings,4,18.62,20.59,7.15,294.0,2706066,"Chicken wing, fried, coated, from pre-cooked",6.12
+chicken_wings,5,21.42,16.87,3.98,260.0,2706069,"Chicken wing, baked, coated",4.46
+chicken_wings,6,22.6,16.69,0.0,247.0,2706061,"Chicken wing, stewed",2.6
+chicken_wings,7,23.13,18.39,0.0,265.0,2706064,"Chicken wing, sauteed",2.58
+chicken_wings,8,23.42,18.04,0.6,257.0,2706060,"Chicken wing, rotisserie",2.52
+chicken_wings,9,23.42,18.04,0.6,257.0,2706056,"Chicken wing, NS as to cooking method",2.26
+chicken_wings,10,18.62,20.59,7.15,294.0,2706075,"Chicken ""wings"", plain, from precooked",2.24
+chocolate_cake,1,3.29,15.2,52.25,345.0,2707866,"Cake or cupcake, chocolate with chocolate icing, bakery",0.9
+chocolate_cake,2,4.87,29.42,37.93,410.0,2707871,"Cake, chocolate, flourless",-0.52
+chocolate_cake,3,3.7,17.6,49.94,360.0,2707869,"Cake or cupcake, German chocolate",-0.66
+chocolate_cake,4,5.08,13.24,43.28,303.0,2707868,"Cake or cupcake, chocolate, no icing",-3.72
+chocolate_cake,5,4.47,23.46,50.29,427.0,2708067,"Doughnut, cake type, chocolate icing",-3.72
+chocolate_cake,6,2.9,14.95,52.84,349.0,2707893,"Cake or cupcake, white with chocolate icing, bakery",-4.02
+chocolate_cake,7,2.79,14.58,54.36,355.0,2707864,"Cake or cupcake, chocolate with white icing, bakery",-4.02
+chocolate_cake,8,3.49,14.98,51.25,341.0,2707867,"Cake or cupcake, chocolate with chocolate icing, from mix",-4.14
+chocolate_cake,9,7.1,4.3,81.1,392.0,2708162,Rice cake,-4.18
+chocolate_cake,10,5.8,21.41,49.88,414.0,2707409,Bean cake,-4.18
+club_sandwich,1,15.98,7.65,21.38,220.0,2706995,Club sandwich on wheat,2.56
+club_sandwich,2,15.08,7.48,23.09,222.0,2706993,Club sandwich on white,2.56
+club_sandwich,3,15.99,10.55,18.43,234.0,2706997,"Club sandwich or sub, restaurant",2.36
+club_sandwich,4,16.58,10.5,19.13,239.0,2706996,"Club sandwich on wheat, with cheese",2.3
+club_sandwich,5,15.81,10.35,20.62,241.0,2706994,"Club sandwich on white, with cheese",2.3
+club_sandwich,6,11.24,6.76,18.78,184.0,2706962,Gyro sandwich,-4.26
+club_sandwich,7,17.73,5.47,25.45,226.0,2706977,Pork sandwich,-4.26
+club_sandwich,8,12.75,12.03,33.83,287.0,2706880,"Sandwich, NFS",-4.26
+club_sandwich,9,10.03,12.83,27.64,266.0,2707055,Spam sandwich,-4.26
+club_sandwich,10,15.86,10.69,16.3,228.0,2706973,Cuban sandwich,-4.28
+donuts,1,6.14,22.7,47.93,421.0,2708072,"Doughnut, yeast type",4.6
+donuts,2,5.52,22.86,49.52,426.0,2708062,"Doughnut, NFS",2.74
+donuts,3,5.13,21.68,50.98,416.0,2708073,"Doughnut, yeast type, with chocolate icing",-0.84
+donuts,4,5.52,22.86,49.52,426.0,2708069,Doughnut holes,-2.28
+donuts,5,4.94,18.16,52.33,390.0,2708074,"Doughnut, jelly",-2.3
+donuts,6,5.2,22.44,51.95,417.0,2708064,"Doughnut, chocolate",-2.38
+donuts,7,5.2,18.92,42.86,363.0,2708075,"Doughnut, custard-filled",-2.48
+donuts,8,5.31,24.93,47.06,434.0,2708063,"Doughnut, cake type, plain",-2.52
+donuts,9,4.25,23.19,51.23,431.0,2708066,"Doughnut, cake type, with icing",-2.62
+donuts,10,4.9,23.01,51.12,431.0,2708065,"Doughnut, cake type, powdered sugar",-2.7
+french_fries,1,3.43,14.73,41.44,312.0,2709461,"Potato, french fries, fast food",3.38
+french_fries,2,2.5,14.07,23.23,225.0,2709456,"Potato, french fries, NFS",1.5
+french_fries,3,2.02,9.16,19.34,166.0,2709464,"Potato, french fries, school",1.44
+french_fries,4,3.49,14.04,37.2,289.0,2709462,"Potato, french fries, restaurant",1.36
+french_fries,5,1.93,13.1,18.5,198.0,2709458,"Potato, french fries, from fresh, fried",1.22
+french_fries,6,2.02,9.16,19.34,166.0,2709459,"Potato, french fries, from fresh, baked",1.22
+french_fries,7,2.5,14.07,23.23,225.0,2709463,"Potato, french fries, from frozen, fried",1.2
+french_fries,8,2.75,5.48,25.55,158.0,2709460,"Potato, french fries, from frozen, baked",1.2
+french_fries,9,2.5,14.07,23.23,225.0,2709457,"Potato, french fries, NS as to fresh or frozen",1.08
+french_fries,10,5.2,10.78,30.79,241.0,2709467,"Potato, french fries, with chili, fast food / restaurant",-2.12
+fried_rice,1,7.56,4.16,27.62,179.0,2708954,"Rice, fried, with pork",1.56
+fried_rice,2,7.28,3.66,27.62,173.0,2708953,"Rice, fried, with chicken",1.5
+fried_rice,3,3.84,3.19,32.5,174.0,2708952,"Rice, fried, NFS",-0.32
+fried_rice,4,7.86,4.06,27.62,178.0,2708955,"Rice, fried, with beef",-0.44
+fried_rice,5,6.68,2.97,27.85,166.0,2708956,"Rice, fried, with shrimp",-0.48
+fried_rice,6,3.88,12.84,22.37,219.0,2710054,Fried okra,-1.2
+fried_rice,7,4.28,12.88,22.41,223.0,2709656,Fried broccoli,-1.28
+fried_rice,8,3.66,12.82,22.33,218.0,2710048,Fried eggplant,-1.28
+fried_rice,9,4.63,12.91,21.9,222.0,2710053,Fried mushrooms,-1.3
+fried_rice,10,5.65,2.65,17.23,112.0,2708704,"Roll with meat and/or shrimp, vegetables and rice paper, not fried",-1.32
+hamburger,1,17.1,13.83,22.22,287.0,2706927,"Hamburger, on white bun, 1 small patty",6.24
+hamburger,2,17.51,14.38,20.68,288.0,2706932,"Hamburger, on white bun, 1 medium patty",6.22
+hamburger,3,17.51,14.38,20.68,288.0,2706920,"Hamburger, NFS",2.72
+hamburger,4,17.76,14.72,19.71,288.0,2706926,Hamburger slider,2.68
+hamburger,5,13.3,10.18,29.57,263.0,2706924,Hamburger (McDonalds),2.58
+hamburger,6,13.63,10.24,25.98,254.0,2706922,Hamburger (Burger King),2.54
+hamburger,7,17.8,7.36,25.67,243.0,2706925,"Hamburger, from school cafeteria",2.36
+hamburger,8,15.27,11.35,29.18,285.0,2706919,"Hamburger slider, from fast food",2.36
+hamburger,9,16.86,16.06,20.38,299.0,2706963,"Hamburger wrap sandwich, from fast food",2.22
+hamburger,10,9.43,3.59,49.2,267.0,2707657,"Roll, white, hamburger bun",1.48
+hot_dog,1,11.57,17.4,21.65,290.0,2707057,"Hot dog sandwich, NFS, on wheat bun",4.3
+hot_dog,2,10.85,17.37,23.73,296.0,2707056,"Hot dog sandwich, NFS, on white bun",4.3
+hot_dog,3,15.76,9.89,24.3,251.0,2707076,"Hot dog sandwich, vegetarian, on bun",4.28
+hot_dog,4,11.57,17.4,21.65,290.0,2707061,"Hot dog sandwich, beef, on wheat bun",4.28
+hot_dog,5,10.85,17.37,23.73,296.0,2707060,"Hot dog sandwich, beef, on white bun",4.28
+hot_dog,6,11.7,28.0,2.89,310.0,2706166,"Hot dog, NFS",2.76
+hot_dog,7,11.7,28.0,2.89,310.0,2706167,"Hot dog, beef",2.74
+hot_dog,8,19.61,13.73,7.7,233.0,2707470,"Hot dog, vegetarian",2.62
+hot_dog,9,13.75,15.66,5.1,216.0,2706169,"Hot dog, reduced fat",2.6
+hot_dog,10,9.72,24.18,5.02,277.0,2706168,"Hot dog, meat and poultry",2.5
+ice_cream,1,3.5,11.0,23.6,207.0,2705630,"Ice cream, vanilla",1.64
+ice_cream,2,4.38,6.14,25.44,174.0,2705665,"Light ice cream, vanilla",1.52
+ice_cream,3,4.78,4.83,29.46,180.0,2705634,"Ice cream, soft serve, vanilla",1.4
+ice_cream,4,3.67,11.76,30.51,242.0,2705631,"Ice cream, vanilla, with additional ingredients",1.06
+ice_cream,5,2.46,16.34,32.33,286.0,2708013,"Pie, vanilla cream",-2.36
+ice_cream,6,2.11,25.26,37.12,358.0,2705638,"Ice cream bar, vanilla",-3.44
+ice_cream,7,4.28,11.8,35.88,264.0,2705642,"Ice cream sandwich, vanilla",-3.54
+ice_cream,8,3.23,16.65,18.76,236.0,2705670,"Light ice cream bar, vanilla",-3.56
+ice_cream,9,3.68,10.84,25.82,215.0,2705645,"Ice cream cone, scooped, vanilla",-3.64
+ice_cream,10,4.93,8.15,37.26,239.0,2705668,"Light ice cream sandwich, vanilla",-3.66
+lasagna,1,7.45,4.97,16.17,139.0,2708750,Lasagna with meat,4.66
+lasagna,2,3.24,3.41,13.26,97.0,2708751,"Lasagna with meat, canned",4.5
+lasagna,3,6.63,4.42,14.39,124.0,2708754,"Lasagna with meat, frozen",4.5
+lasagna,4,13.63,10.92,13.1,206.0,2708753,"Lasagna with meat, home recipe",4.4
+lasagna,5,10.83,10.69,11.36,185.0,2708752,"Lasagna with meat, from restaurant",4.32
+lasagna,6,6.54,5.33,13.84,130.0,2708758,"Lasagna, meatless",-0.34
+lasagna,7,13.33,10.79,13.76,207.0,2708755,Lasagna with meat and spinach,-0.58
+lasagna,8,13.74,10.37,14.01,205.0,2708756,Lasagna with chicken or turkey,-1.6
+lasagna,9,27.13,11.29,0.0,215.0,2705819,"Meat, NFS",-2.18
+lasagna,10,11.51,10.43,23.02,232.0,2708610,"Pupusa, meat",-2.24
+omelette,1,13.41,12.34,1.49,171.0,2707212,"Egg omelet or scrambled egg, with cheese, no added fat",2.92
+omelette,2,12.64,17.36,1.4,212.0,2707208,"Egg omelet or scrambled egg, with cheese, made with oil",2.9
+omelette,3,10.69,8.51,2.26,128.0,2707300,"Egg substitute, omelet, scrambled, or fried, with cheese",2.88
+omelette,4,12.69,16.34,1.41,203.0,2707209,"Egg omelet or scrambled egg, with cheese, made with butter",2.84
+omelette,5,12.65,15.35,1.45,194.0,2707207,"Egg omelet or scrambled egg, with cheese, made with margarine",2.78
+omelette,6,12.36,9.93,0.96,143.0,2707205,"Egg omelet or scrambled egg, no added fat",1.18
+omelette,7,11.58,15.0,0.91,185.0,2707198,"Egg omelet or scrambled egg, NS as to fat",1.18
+omelette,8,11.56,15.81,0.9,192.0,2707200,"Egg omelet or scrambled egg, made with oil",1.16
+omelette,9,11.61,14.64,0.9,182.0,2707201,"Egg omelet or scrambled egg, made with butter",1.1
+omelette,10,11.58,15.0,0.91,185.0,2707204,"Egg omelet or scrambled egg, NS as to fat type",1.08
+pancakes,1,7.41,12.07,35.32,282.0,2708304,"Pancakes, plain",2.7
+pancakes,2,5.23,6.83,37.75,233.0,2708295,"Pancakes, plain, frozen",2.54
+pancakes,3,7.57,9.74,36.1,264.0,2708305,"Pancakes, plain, reduced fat",2.44
+pancakes,4,7.16,15.48,34.14,307.0,2708299,"Pancakes, plain, fast food / restaurant",2.22
+pancakes,5,7.41,12.07,35.32,282.0,2708294,"Pancakes, NFS",-1.26
+pancakes,6,5.86,9.54,30.63,232.0,2708306,"Pancakes, fruit",-1.3
+pancakes,7,6.26,6.57,40.43,231.0,2708303,"Pancakes, school",-1.32
+pancakes,8,6.37,10.08,30.95,241.0,2708307,"Pancakes, pumpkin",-1.34
+pancakes,9,7.86,12.29,32.9,273.0,2708309,"Pancakes, whole grain",-1.42
+pancakes,10,4.99,6.52,36.47,224.0,2708296,"Pancakes, fruit, frozen",-1.46
+pizza,1,12.08,10.29,31.71,268.0,2708622,"Pizza, extra cheese, thin crust",1.38
+pizza,2,12.4,13.66,27.58,285.0,2708676,"White pizza, cheese, thin crust",1.38
+pizza,3,11.41,11.0,31.83,272.0,2708623,"Pizza, extra cheese, thick crust",1.36
+pizza,4,11.8,11.41,31.82,280.0,2708677,"White pizza, cheese, thick crust",1.36
+pizza,5,9.51,8.06,30.01,230.0,2708632,"Pizza, cheese, with fruit, thin crust",1.26
+pizza,6,8.73,13.62,26.53,264.0,2708693,"Pizza, cheese, gluten-free thin crust",1.26
+pizza,7,11.77,12.38,28.62,267.0,2708687,"Pizza, cheese, whole wheat thin crust",1.26
+pizza,8,9.57,9.3,30.89,246.0,2708634,"Pizza, cheese, with fruit, thick crust",1.24
+pizza,9,7.81,11.88,30.54,261.0,2708694,"Pizza, cheese, gluten-free thick crust",1.24
+pizza,10,11.4,10.4,32.96,265.0,2708688,"Pizza, cheese, whole wheat thick crust",1.24
+spaghetti_bolognese,1,5.58,3.39,15.06,113.0,2709142,"Spaghetti with meat sauce, diet frozen meal",4.14
+spaghetti_bolognese,2,5.94,4.36,6.54,90.0,2706470,Spaghetti sauce with meat,-2.5
+spaghetti_bolognese,3,6.37,6.14,14.31,137.0,2708770,"Ravioli, cheese-filled, with meat sauce",-2.78
+spaghetti_bolognese,4,8.83,7.28,15.11,160.0,2708777,"Manicotti, cheese-filled, with meat sauce",-2.82
+spaghetti_bolognese,5,8.74,6.25,14.46,148.0,2708764,"Ravioli, meat-filled, with tomato sauce or meat sauce",-3.06
+spaghetti_bolognese,6,6.52,15.34,1.44,171.0,2705811,Alfredo sauce with meat,-4.46
+spaghetti_bolognese,7,21.72,6.36,1.58,149.0,2706469,Meat with tomato-based sauce,-4.56
+spaghetti_bolognese,8,12.59,7.42,17.7,190.0,2708763,"Ravioli, meat-filled, no sauce",-4.6
+spaghetti_bolognese,9,12.28,7.51,18.04,190.0,2708790,"Tortellini, meat-filled, no sauce",-4.66
+spaghetti_bolognese,10,10.15,8.8,13.69,176.0,2708766,"Ravioli, meat-filled, with cream sauce",-4.76
+steak,1,27.0,12.88,0.0,229.0,2705824,"Beef, steak, NFS",2.68
+steak,2,28.83,7.1,0.0,187.0,2705826,"Beef, steak, cube",2.66
+steak,3,25.97,13.43,0.21,225.0,2705825,"Beef, steak, chuck",2.64
+steak,4,29.13,14.09,0.0,243.0,2705827,"Beef, steak, flank",2.64
+steak,5,29.72,4.25,0.0,166.0,2705831,"Beef, steak, round",2.64
+steak,6,30.46,8.25,0.0,196.0,2705841,"Beef, steak, tenderloin",2.54
+steak,7,28.05,11.32,0.0,216.0,2705837,"Beef, steak, strip, lean only eaten",2.3
+steak,8,26.47,13.83,0.0,230.0,2705830,"Beef, steak, ribeye, lean only eaten",2.28
+steak,9,27.12,12.69,0.0,230.0,2705840,"Beef, steak, T-bone, lean only eaten",2.28
+steak,10,28.05,11.32,0.0,216.0,2705834,"Beef, steak, sirloin, lean only eaten",2.26
+sushi,1,2.92,0.67,18.39,94.0,2708959,"Sushi, NFS",2.8
+sushi,2,7.4,0.26,15.3,97.0,2708965,Sushi roll tuna,2.7
+sushi,3,5.95,2.98,15.3,116.0,2708962,"Sushi roll, eel",2.7
+sushi,4,6.88,1.28,15.3,103.0,2708963,"Sushi roll, salmon",2.64
+sushi,5,7.01,0.55,15.67,100.0,2708964,"Sushi roll, shrimp",2.64
+sushi,6,1.8,1.47,17.65,93.0,2708960,"Sushi roll, avocado",2.62
+sushi,7,1.8,1.47,17.65,93.0,2708966,"Sushi roll, vegetable",2.58
+sushi,8,7.32,5.23,10.25,119.0,2708972,"Sushi, topped with egg",2.56
+sushi,9,2.92,0.67,18.39,94.0,2708961,"Sushi roll, California",2.56
+sushi,10,7.6,4.16,13.39,126.0,2708968,"Sushi, topped with eel",2.56
+tacos,1,15.47,13.94,15.3,249.0,2708515,"Taco, corn tortilla, beef, cheese",4.34
+tacos,2,16.71,12.27,18.87,257.0,2708522,"Taco, flour tortilla, beef, cheese",4.32
+tacos,3,10.63,10.61,19.14,212.0,2708516,"Taco, corn tortilla, beef, with beans, cheese",4.1
+tacos,4,11.85,8.92,22.73,221.0,2708523,"Taco, flour tortilla, beef, with beans, cheese",4.08
+tacos,5,15.31,13.56,15.62,246.0,2708514,"Taco, NFS",-1.18
+tacos,6,12.19,13.45,27.75,275.0,2708533,"Taco, cheese only",-1.34
+tacos,7,15.15,13.18,15.94,243.0,2708530,"Taco, meat, no cheese",-1.42
+tacos,8,5.0,6.18,24.01,167.0,2708532,"Taco, with beans, no cheese",-1.54
+tacos,9,10.07,9.68,19.98,205.0,2708531,"Taco, meat, with beans, no cheese",-1.66
+tacos,10,5.8,7.28,22.99,176.0,2708521,"Taco, corn tortilla, with beans, cheese",-1.78
