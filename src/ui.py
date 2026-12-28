@@ -1,172 +1,195 @@
+import json
+
+import pandas as pd
 import streamlit as st
+from PIL import Image, ImageOps
 
-from src.nutrition import display_name
+from src.nutrition import calculate_nutrition, display_name, get_nutrition_per_100g, get_serving
 
-# Look and feel of the app. The colors are also set in .streamlit/config.toml
-TOMATO, GREEN, AMBER, BLUE = "#E4572E", "#2E9E6B", "#F2A33A", "#4F6BED"
-DAILY_CALORIES = 2000
-
-CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-html, body, [class*="css"], .stMarkdown, button, input, textarea { font-family: 'Plus Jakarta Sans', sans-serif; }
-.block-container { padding-top: 2rem; padding-bottom: 3rem; max-width: 1180px; }
-#MainMenu, footer { visibility: hidden; }
-
-/* Hero */
-.fv-hero { background: linear-gradient(120deg, #E4572E 0%, #F2813B 55%, #F2A33A 100%); border-radius: 24px; padding: 34px 38px; color: #fff;
-  box-shadow: 0 14px 34px rgba(228, 87, 46, 0.28); margin-bottom: 22px; position: relative; overflow: hidden; }
-.fv-hero:after { content: "🍽️"; position: absolute; right: 28px; top: 6px; font-size: 130px; opacity: 0.16; transform: rotate(-12deg); }
-.fv-hero h1 { color: #fff; font-size: 2.5rem; font-weight: 800; margin: 0; padding: 0; letter-spacing: -0.02em; }
-.fv-hero p { color: rgba(255,255,255,0.93); font-size: 1.05rem; margin: 8px 0 18px 0; max-width: 640px; }
-.fv-chip { display: inline-block; background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.38); color: #fff; border-radius: 999px;
-  padding: 5px 14px; font-size: 0.84rem; font-weight: 600; margin: 0 8px 6px 0; }
-
-/* Cards */
-.fv-card { background: #fff; border: 1px solid #F1E3D3; border-radius: 20px; padding: 22px 24px; box-shadow: 0 6px 20px rgba(80, 40, 10, 0.06); margin-bottom: 14px; }
-.fv-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9A7B62; margin-bottom: 4px; }
-.fv-dish { font-size: 2.1rem; font-weight: 800; color: #2B2118; line-height: 1.15; margin: 2px 0 10px 0; letter-spacing: -0.02em; }
-.fv-badge { display: inline-block; border-radius: 999px; padding: 4px 14px; font-size: 0.85rem; font-weight: 700; }
-.fv-badge.high { background: #E3F5EC; color: #1C7A50; }
-.fv-badge.medium { background: #FFF1D9; color: #A56A0B; }
-.fv-badge.low { background: #FDE4DD; color: #B63A1B; }
-
-/* Top predictions */
-.fv-pred { display: flex; align-items: center; gap: 12px; margin: 9px 0; }
-.fv-pred-name { width: 170px; font-weight: 600; color: #2B2118; font-size: 0.95rem; }
-.fv-pred-track { flex: 1; height: 12px; background: #F6EADD; border-radius: 999px; overflow: hidden; }
-.fv-pred-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #F2A33A, #E4572E); }
-.fv-pred.rest .fv-pred-fill { background: #D9C3AE; }
-.fv-pred-value { width: 56px; text-align: right; font-weight: 700; color: #2B2118; font-size: 0.92rem; }
-
-/* Nutrient cards */
-.fv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 8px 0 16px 0; }
-.fv-nutrient { background: #fff; border: 1px solid #F1E3D3; border-top: 5px solid var(--accent); border-radius: 18px; padding: 16px 18px;
-  box-shadow: 0 6px 18px rgba(80, 40, 10, 0.06); }
-.fv-nutrient .icon { font-size: 1.5rem; }
-.fv-nutrient .name { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #9A7B62; margin-top: 2px; }
-.fv-nutrient .value { font-size: 2.1rem; font-weight: 800; color: var(--accent); line-height: 1.1; margin-top: 4px; }
-.fv-nutrient .value small { font-size: 0.95rem; font-weight: 600; color: #9A7B62; margin-left: 4px; }
-.fv-nutrient .note { font-size: 0.78rem; color: #9A7B62; margin-top: 4px; }
-
-/* Macro bar */
-.fv-macro { display: flex; height: 22px; border-radius: 999px; overflow: hidden; background: #F6EADD; margin: 6px 0 10px 0; }
-.fv-macro div { height: 100%; }
-.fv-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.88rem; color: #2B2118; }
-.fv-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; }
-
-/* Comparison table */
-.fv-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.95rem; overflow: hidden; border-radius: 16px; border: 1px solid #F1E3D3; background: #fff; }
-.fv-table th { background: #FFEFE0; color: #7A5A42; font-weight: 700; padding: 11px 14px; text-align: right; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; }
-.fv-table th:first-child, .fv-table td:first-child { text-align: left; }
-.fv-table td { padding: 12px 14px; text-align: right; border-top: 1px solid #F6EADD; color: #2B2118; font-weight: 500; }
-.fv-table tr.serving td { background: #FFF8F1; font-weight: 800; color: #E4572E; }
-
-/* Steps shown before an image is uploaded */
-.fv-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
-.fv-step { background: #fff; border: 1px solid #F1E3D3; border-radius: 18px; padding: 20px; box-shadow: 0 6px 18px rgba(80, 40, 10, 0.05); }
-.fv-step .number { width: 34px; height: 34px; border-radius: 50%; background: #E4572E; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
-.fv-step h4 { margin: 0 0 4px 0; font-size: 1.05rem; color: #2B2118; }
-.fv-step p { margin: 0; color: #7A5A42; font-size: 0.9rem; }
-
-/* Streamlit parts */
-[data-testid="stMetric"] { background: #fff; border: 1px solid #F1E3D3; border-radius: 16px; padding: 14px 18px; box-shadow: 0 4px 14px rgba(80, 40, 10, 0.05); }
-[data-testid="stMetricValue"] { font-weight: 800; }
-button[data-baseweb="tab"] { font-weight: 700; font-size: 1rem; padding: 10px 20px; }
-.stButton > button { border-radius: 999px; border: 1.5px solid #E4572E; color: #E4572E; background: #fff; font-weight: 600; padding: 6px 16px; }
-.stButton > button:hover { background: #E4572E; color: #fff; border-color: #E4572E; }
-[data-testid="stFileUploaderDropzone"] { border: 2px dashed #E4572E; background: #fff; border-radius: 20px; padding: 26px; }
-[data-testid="stImage"] img { border-radius: 18px; }
-[data-testid="stDataFrame"] { border-radius: 14px; overflow: hidden; }
-h2, h3 { font-weight: 800; letter-spacing: -0.01em; }
-"""
+CONFIDENCE_THRESHOLD = 0.5
+QUICK_GRAMS = (100, 250, 500)
 
 
-def inject_style():
-    st.markdown(f"<style>{CSS}</style>", unsafe_allow_html=True)
+def configure_page():
+    st.set_page_config(page_title="FoodVision AI", page_icon="🍽️", layout="wide")
 
 
-def hero(model_info, class_count):
-    chips = [
-        f"🎯 {model_info['test_accuracy']:.1%} test accuracy",
-        f"🍕 {class_count} dishes",
-        "🥗 Nutrition calculator",
-    ]
-    chip_html = "".join(f'<span class="fv-chip">{chip}</span>' for chip in chips)
-    st.markdown(
-        '<div class="fv-hero"><h1>FoodVision AI</h1>'
-        "<p>Take a photo of your meal. A pretrained ResNet50 recognizes the dish and estimates the calories and nutrients for your serving.</p>"
-        f"{chip_html}</div>",
-        unsafe_allow_html=True,
+def show_missing_model(model_path):
+    st.error(
+        f"Model file not found: `{model_path}`. "
+        "Train the ResNet50 notebook and place `foodvision_model.pth` in `models/`."
     )
 
 
-def steps():
-    cards = [("1", "Upload a photo", "A JPG or PNG of any Food-101 dish."),
-             ("2", "The CNN recognizes it", "ResNet50 gives the top 3 dishes with their confidence."),
-             ("3", "Enter the weight", "Get calories, protein, carbs and fat for your serving.")]
-    html = "".join(f'<div class="fv-step"><div class="number">{number}</div><h4>{title}</h4><p>{text}</p></div>' for number, title, text in cards)
-    st.markdown(f'<div class="fv-steps">{html}</div>', unsafe_allow_html=True)
+def load_metrics(assets_dir, file_name):
+    path = assets_dir / file_name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def result_card(dish_name, confidence, unsure):
-    if unsure:
-        level, text = "low", f"Not sure · {confidence:.0%}"
-    elif confidence >= 0.8:
-        level, text = "high", f"{confidence:.0%} confident"
+def show_image(assets_dir, file_name, caption):
+    path = assets_dir / file_name
+    if path.exists():
+        st.image(str(path), caption=caption)
     else:
-        level, text = "medium", f"{confidence:.0%} confident"
-    st.markdown(
-        f'<div class="fv-card"><div class="fv-label">Recognized dish</div><div class="fv-dish">{dish_name}</div>'
-        f'<span class="fv-badge {level}">{text}</span></div>',
-        unsafe_allow_html=True,
-    )
+        st.caption(f"Missing: assets/{file_name}")
 
 
-def top_predictions(predictions, table):
-    rows = ""
-    for position, (name, probability) in enumerate(predictions):
-        css_class = "fv-pred" if position == 0 else "fv-pred rest"
-        rows += (f'<div class="{css_class}"><div class="fv-pred-name">{display_name(name, table)}</div>'
-                 f'<div class="fv-pred-track"><div class="fv-pred-fill" style="width:{probability * 100:.1f}%"></div></div>'
-                 f'<div class="fv-pred-value">{probability:.1%}</div></div>')
-    st.markdown(f'<div class="fv-card"><div class="fv-label">Top 3 predictions</div>{rows}</div>', unsafe_allow_html=True)
+def render_nutrition(selected_class, table):
+    st.subheader("Nutrition")
+    st.session_state.setdefault("grams", 100.0)
 
+    def set_grams(value):
+        st.session_state["grams"] = float(value)
 
-def nutrient_cards(serving):
-    daily_share = serving["calories"] / DAILY_CALORIES
-    items = [
-        ("🔥", "Calories", f"{serving['calories']:.0f}", "kcal", TOMATO, f"{daily_share:.0%} of a {DAILY_CALORIES} kcal day"),
-        ("💪", "Protein", f"{serving['protein']:.1f}", "g", GREEN, "builds and repairs muscle"),
-        ("🌾", "Carbohydrates", f"{serving['carbs']:.1f}", "g", AMBER, "main source of energy"),
-        ("🥑", "Fat", f"{serving['fat']:.1f}", "g", BLUE, "9 kcal per gram"),
+    serving_name, serving_grams = get_serving(selected_class, table)
+    cols = st.columns([2, 3, 1, 1, 1], vertical_alignment="bottom")
+    cols[0].number_input("Weight (g)", min_value=1.0, max_value=5000.0, step=10.0, key="grams")
+    cols[1].button(f"{serving_name} ({serving_grams} g)", on_click=set_grams, args=(serving_grams,))
+    for col, value in zip(cols[2:], QUICK_GRAMS):
+        col.button(f"{value} g", on_click=set_grams, args=(value,), key=f"grams-{value}")
+
+    grams = st.session_state["grams"]
+    per_100g = get_nutrition_per_100g(selected_class, table)
+    serving = calculate_nutrition(per_100g, grams)
+
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Calories", f"{serving['calories']:.0f} kcal")
+    m2.metric("Protein", f"{serving['protein']:.1f} g")
+    m3.metric("Carbs", f"{serving['carbs']:.1f} g")
+    m4.metric("Fat", f"{serving['fat']:.1f} g")
+
+    rows = [
+        {"Portion": "Per 100 g", **per_100g},
+        {"Portion": f"Serving ({grams:.0f} g)", **serving},
     ]
-    html = "".join(
-        f'<div class="fv-nutrient" style="--accent:{color}"><div class="icon">{icon}</div><div class="name">{name}</div>'
-        f'<div class="value">{value}<small>{unit}</small></div><div class="note">{note}</div></div>'
-        for icon, name, value, unit, color, note in items)
-    st.markdown(f'<div class="fv-grid">{html}</div>', unsafe_allow_html=True)
+    st.dataframe(pd.DataFrame(rows), hide_index=True)
+    st.caption(f"Estimates for {display_name(selected_class, table)} from data/nutrition_table.csv.")
 
 
-def macro_bar(serving):
-    # Energy of each nutrient: protein 4 kcal/g, carbohydrates 4 kcal/g, fat 9 kcal/g
-    energy = [("Protein", serving["protein"] * 4, GREEN), ("Carbohydrates", serving["carbs"] * 4, AMBER), ("Fat", serving["fat"] * 9, BLUE)]
-    total = sum(kcal for _, kcal, _ in energy)
-    if total <= 0:
+def render_recognition(class_names, table, predict_image):
+    uploaded_file = st.file_uploader("Upload a food image", type=["jpg", "jpeg", "png"])
+    if uploaded_file is None:
         return
-    bar = "".join(f'<div style="width:{kcal / total * 100:.1f}%;background:{color}"></div>' for _, kcal, color in energy)
-    legend = "".join(f'<span><span class="fv-dot" style="background:{color}"></span>{name} {kcal / total:.0%} ({kcal:.0f} kcal)</span>' for name, kcal, color in energy)
-    st.markdown(
-        f'<div class="fv-card"><div class="fv-label">Where the calories come from</div><div class="fv-macro">{bar}</div><div class="fv-legend">{legend}</div></div>',
-        unsafe_allow_html=True,
-    )
+
+    image = ImageOps.exif_transpose(Image.open(uploaded_file)).convert("RGB")
+    predictions = predict_image(image)
+    best_class, best_confidence = predictions[0]
+
+    image_col, result_col = st.columns([2, 3])
+    image_col.image(image, caption=uploaded_file.name)
+
+    with result_col:
+        st.subheader(display_name(best_class, table))
+        if best_confidence < CONFIDENCE_THRESHOLD:
+            st.warning("Low confidence. You can choose the correct dish below.")
+
+        for name, prob in predictions:
+            st.progress(min(max(prob, 0.0), 1.0), text=f"{display_name(name, table)} ({prob:.1%})")
+
+        selected_class = st.selectbox(
+            "Dish",
+            class_names,
+            index=class_names.index(best_class),
+            format_func=lambda name: display_name(name, table),
+            key=f"dish-{uploaded_file.name}-{uploaded_file.size}",
+        )
+
+    st.divider()
+    render_nutrition(selected_class, table)
 
 
-def comparison_table(per_100g, serving, grams):
-    def row(label, values, css_class=""):
-        cells = "".join(f"<td>{value}</td>" for value in values)
-        return f'<tr class="{css_class}"><td>{label}</td>{cells}</tr>'
+def render_model_report(title, metrics, table, assets_dir, accuracy_key, top5_key, prefix=""):
+    st.subheader(title)
 
-    header = "<tr><th></th><th>Calories (kcal)</th><th>Protein (g)</th><th>Carbs (g)</th><th>Fat (g)</th></tr>"
-    body = row("Per 100 g", [f"{per_100g['calories']:.0f}", f"{per_100g['protein']:.1f}", f"{per_100g['carbs']:.1f}", f"{per_100g['fat']:.1f}"])
-    body += row(f"Your serving ({grams:.0f} g)", [f"{serving['calories']:.0f}", f"{serving['protein']:.1f}", f"{serving['carbs']:.1f}", f"{serving['fat']:.1f}"], "serving")
-    st.markdown(f'<table class="fv-table">{header}{body}</table>', unsafe_allow_html=True)
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Top-1 accuracy", f"{metrics[accuracy_key]:.2f}%")
+    if metrics.get(top5_key) is not None:
+        c2.metric("Top-5 accuracy", f"{metrics[top5_key]:.2f}%")
+    else:
+        c2.metric("Classes", str(metrics["classes"]))
+    c3.metric("Best val accuracy", f"{metrics['best_validation_accuracy']:.2f}%")
+    c4.metric("Test images", f"{metrics['test_images']:,}")
+
+    show_image(assets_dir, f"{prefix}training_curves.png", "Training curves")
+
+    left_col, right_col = st.columns(2)
+    with left_col:
+        show_image(assets_dir, f"{prefix}confusion_matrix.png", "Confusion matrix")
+
+    with right_col:
+        confusions = pd.DataFrame([
+            {
+                "True": display_name(item["true"], table),
+                "Predicted": display_name(item["predicted"], table),
+                "Images": item["images"],
+            }
+            for item in metrics["top_confusions"]
+        ])
+        st.dataframe(confusions, hide_index=True)
+
+        per_class = pd.DataFrame({
+            "Dish": [display_name(name, table) for name in metrics["per_class_accuracy"]],
+            "Accuracy (%)": list(metrics["per_class_accuracy"].values()),
+        }).sort_values("Accuracy (%)")
+        st.dataframe(
+            per_class,
+            hide_index=True,
+            column_config={"Accuracy (%)": st.column_config.ProgressColumn(min_value=0, max_value=100, format="%.1f")},
+        )
+
+    with st.expander("Examples & plots"):
+        show_image(assets_dir, f"{prefix}sample_predictions.png", "Sample predictions")
+        show_image(assets_dir, f"{prefix}wrong_predictions.png", "Wrong predictions")
+        show_image(assets_dir, f"{prefix}class_examples.png", "Dataset examples")
+        show_image(assets_dir, f"{prefix}augmentation_examples.png", "Augmentation examples")
+
+
+def render_performance(table, assets_dir):
+    resnet = load_metrics(assets_dir, "metrics.json")
+    baseline = load_metrics(assets_dir, "baseline_metrics.json")
+
+    if not resnet and not baseline:
+        st.info("Add `metrics.json` or `baseline_metrics.json` to `assets/` to view results.")
+        return
+
+    resnet_tab, baseline_tab = st.tabs(["ResNet50", "Baseline CNN"])
+
+    with resnet_tab:
+        if resnet:
+            render_model_report(
+                f"ResNet50 ({resnet['classes']} classes)",
+                resnet,
+                table,
+                assets_dir,
+                "resnet_test_accuracy",
+                "resnet_top5_accuracy",
+            )
+        else:
+            st.info("Missing `assets/metrics.json`.")
+
+    with baseline_tab:
+        if baseline:
+            render_model_report(
+                f"Baseline CNN ({baseline['classes']} classes)",
+                baseline,
+                table,
+                assets_dir,
+                "test_accuracy",
+                "top5_accuracy",
+                prefix="baseline_",
+            )
+        elif resnet and "baseline_test_accuracy" in resnet:
+            st.metric("Baseline CNN test accuracy", f"{resnet['baseline_test_accuracy']:.2f}%")
+        else:
+            st.info("Missing `assets/baseline_metrics.json`.")
+
+
+def render_app(model_info, class_names, table, predict_image, assets_dir):
+    st.title("FoodVision AI")
+    st.caption(f"{len(class_names)} dishes · {model_info['test_accuracy']:.1%} test accuracy")
+
+    recognition_tab, performance_tab = st.tabs(["Food recognition", "Model performance"])
+    with recognition_tab:
+        render_recognition(class_names, table, predict_image)
+    with performance_tab:
+        render_performance(table, assets_dir)
