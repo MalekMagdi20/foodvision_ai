@@ -11,9 +11,9 @@ CNN (pretrained ResNet50, transfer learning) that recognizes all 101 Food-101 di
 - `notebooks/foodvision_resnet50.ipynb`: trains and evaluates the pretrained ResNet50 on all 101 dishes, produces `foodvision_model.pth`, `metrics.json` and its plots
 - `src/model_utils.py`: loads the ResNet50 checkpoint and predicts the top 3 dishes
 - `src/nutrition.py`: loads `data/nutrition_table.csv` and calculates serving calories and macronutrients
-- `src/ui.py`: Streamlit styling and UI components
+- `src/ui.py`: native Streamlit UI layout for recognition, nutrition calculation, and model performance tabs
 - `data/nutrition_table.csv`: reference calories, protein, carbs, fat (per 100 g) and typical serving weights for all 101 Food-101 dishes
-- `app.py`: Streamlit interface
+- `app.py`: Streamlit app entry point (page configuration, cached model/table loading, and rendering)
 - `assets/`: plots and metrics JSON files shown in the "Model performance" tab
 
 ## Run in VS Code

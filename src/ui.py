@@ -11,7 +11,7 @@ QUICK_GRAMS = (100, 250, 500)
 
 
 def configure_page():
-    st.set_page_config(page_title="FoodVision AI", page_icon="🍽️", layout="wide")
+    st.set_page_config(page_title="FoodVision AI", page_icon="🍽️", layout="wide", initial_sidebar_state="collapsed")
 
 
 def show_missing_model(model_path):
@@ -59,20 +59,49 @@ def render_nutrition(selected_class, table):
     m4.metric("Fat", f"{serving['fat']:.1f} g")
 
     rows = [
-        {"Portion": "Per 100 g", **per_100g},
-        {"Portion": f"Serving ({grams:.0f} g)", **serving},
+        {
+            "Portion": "Per 100 g",
+            "Calories (kcal)": round(per_100g["calories"]),
+            "Protein (g)": round(per_100g["protein"], 1),
+            "Carbs (g)": round(per_100g["carbs"], 1),
+            "Fat (g)": round(per_100g["fat"], 1),
+        },
+        {
+            "Portion": f"Serving ({grams:.0f} g)",
+            "Calories (kcal)": round(serving["calories"]),
+            "Protein (g)": round(serving["protein"], 1),
+            "Carbs (g)": round(serving["carbs"], 1),
+            "Fat (g)": round(serving["fat"], 1),
+        },
     ]
     st.dataframe(pd.DataFrame(rows), hide_index=True)
     st.caption(f"Estimates for {display_name(selected_class, table)} from data/nutrition_table.csv.")
 
 
+def render_steps():
+    steps = [
+        ("1. Upload a photo", "Choose a JPG or PNG of any Food-101 dish."),
+        ("2. Model predicts", "ResNet50 predicts the top 3 dishes with confidence scores."),
+        ("3. Adjust serving", "Set the weight in grams to calculate calories and macros."),
+    ]
+    for col, (heading, description) in zip(st.columns(3), steps):
+        with col.container(border=True):
+            st.markdown(f"**{heading}**")
+            st.caption(description)
+
+
 def render_recognition(class_names, table, predict_image):
     uploaded_file = st.file_uploader("Upload a food image", type=["jpg", "jpeg", "png"])
     if uploaded_file is None:
+        render_steps()
         return
 
     image = ImageOps.exif_transpose(Image.open(uploaded_file)).convert("RGB")
-    predictions = predict_image(image)
+    file_key = getattr(uploaded_file, "file_id", None) or f"{uploaded_file.name}-{uploaded_file.size}"
+    if st.session_state.get("last_file_key") != file_key:
+        st.session_state["last_file_key"] = file_key
+        st.session_state["last_predictions"] = predict_image(image)
+    predictions = st.session_state["last_predictions"]
     best_class, best_confidence = predictions[0]
 
     image_col, result_col = st.columns([2, 3])
@@ -91,7 +120,7 @@ def render_recognition(class_names, table, predict_image):
             class_names,
             index=class_names.index(best_class),
             format_func=lambda name: display_name(name, table),
-            key=f"dish-{uploaded_file.name}-{uploaded_file.size}",
+            key=f"dish-{file_key}",
         )
 
     st.divider()
@@ -100,6 +129,10 @@ def render_recognition(class_names, table, predict_image):
 
 def render_model_report(title, metrics, table, assets_dir, accuracy_key, top5_key, prefix=""):
     st.subheader(title)
+    st.caption(
+        f"{metrics['architecture']} · "
+        f"{metrics['train_images']:,} train / {metrics['validation_images']:,} val / {metrics['test_images']:,} test images"
+    )
 
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Top-1 accuracy", f"{metrics[accuracy_key]:.2f}%")
@@ -114,9 +147,11 @@ def render_model_report(title, metrics, table, assets_dir, accuracy_key, top5_ke
 
     left_col, right_col = st.columns(2)
     with left_col:
-        show_image(assets_dir, f"{prefix}confusion_matrix.png", "Confusion matrix")
+        st.markdown("**Confusion matrix**")
+        show_image(assets_dir, f"{prefix}confusion_matrix.png", "Row: true class, column: predicted class (test set)")
 
     with right_col:
+        st.markdown("**Most confused dishes**")
         confusions = pd.DataFrame([
             {
                 "True": display_name(item["true"], table),
@@ -127,6 +162,7 @@ def render_model_report(title, metrics, table, assets_dir, accuracy_key, top5_ke
         ])
         st.dataframe(confusions, hide_index=True)
 
+        st.markdown("**Per-class accuracy**")
         per_class = pd.DataFrame({
             "Dish": [display_name(name, table) for name in metrics["per_class_accuracy"]],
             "Accuracy (%)": list(metrics["per_class_accuracy"].values()),
